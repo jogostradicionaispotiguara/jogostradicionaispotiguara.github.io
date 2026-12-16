@@ -2,12 +2,11 @@
 
 Site do miniguia que acompanha o documentário *Ancestralidade e Movimento: a força dos Jogos Tradicionais Indígenas nas Escolas Potiguara* (PNAB/Secult-PB, Edital nº 013/2025).
 
-## Publicar no GitHub Pages
+## Publicação
 
-1. Crie um repositório público (ex.: `miniguia-jogos-potiguara`) e envie estes arquivos.
-2. Em **Settings → Pages**, em *Source*, escolha **GitHub Actions**.
-3. A cada envio para a branch `main`, o GitHub gera o PDF e publica o site (`.github/workflows/pages.yml`).
-4. O site fica em `https://SEU-USUARIO.github.io/miniguia-jogos-potiguara/`.
+O site está em **https://jogostradicionaispotiguara.github.io/** (repositório `jogostradicionaispotiguara/jogostradicionaispotiguara.github.io`).
+
+A cada envio para a branch `main`, o GitHub Actions gera o PDF e publica o site (`.github/workflows/pages.yml`). Em **Settings → Pages**, *Source* deve estar em **GitHub Actions**.
 
 ## Editar o conteúdo
 
