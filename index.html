@@ -21,10 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Título &quot;Jogos tradicionais Potiguara&quot; em branco sobre fundo preto, ao lado de um grafismo de colmeia hexagonal com um hexágono vermelho.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Archivo (SIL Open Font License, ver fonts/OFL.txt), servida pelo próprio site para funcionar sem internet */
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141311);--ink:light-dark(#1b1a17,#f2efe8);--soft:light-dark(#5b5750,#b9b3a8);--dark:#1b1a17;--on-dark:#f6f3ec;--red:light-dark(#a8301b,#e8664b);--ochre:light-dark(#f1e4c6,#2b2620);--line:light-dark(#d9d3c6,#3a3630);--fs:17px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -173,17 +176,11 @@ nav a:hover{background:#ffffff1a}
 .tags span{font-size:14px;background:var(--ochre);padding:4px 10px;border-radius:6px}
 .perg{background:var(--ochre);border-radius:10px;padding:16px 20px;margin-top:20px}
 .perg h4{margin:0 0 6px;font-size:15px}.perg ul{margin:0;padding-left:20px}
-.quiz{margin-top:20px;border:2px solid var(--ink);border-radius:10px;padding:16px 20px}
-.quiz h4{margin:0 0 4px;font-size:15px;color:var(--red)}
-.quiz .q{font-weight:600;margin:0 0 10px}
-.quiz .alts{display:grid;gap:8px}
-.quiz .alts button{text-align:left;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Archivo,sans-serif;cursor:pointer}
-.quiz .alts button:hover:not(:disabled){border-color:var(--ink)}
-.quiz .alts button.ok{border-color:#2e7d4f;background:light-dark(#e3f2e8,#173323)}
-.quiz .alts button.no{border-color:var(--red);background:light-dark(#fbe6e1,#3a1c16)}
-.quiz .fb{margin:10px 0 0;min-height:1.5em}
-.quiz .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:var(--soft)}
-.quiz .nav button{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Archivo,sans-serif;cursor:pointer}
+.ficha-acoes{margin-top:20px}
+.btn-ficha{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.btn-ficha:hover{background:var(--ink);color:var(--bg)}
+.so-print{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:760px){.jogo{grid-template-columns:1fr}.ico{width:120px}.cols{grid-template-columns:1fr}}
 </style>
 <section id="jogos">
@@ -270,7 +267,7 @@ legend{font-weight:800;margin-bottom:10px}
 <section id="montar">
   <div class="wrap">
     <h2>Monte sua aula</h2>
-    <p>Escolha a turma, o espaço e o tempo. O guia sugere os jogos que cabem nessa aula e monta um roteiro pronto para copiar e colar no seu planejamento.</p>
+    <p>Escolha a turma, o espaço e o tempo. O guia sugere os jogos que cabem nessa aula e monta um roteiro pronto para copiar, imprimir ou enviar a outros professores.</p>
     <form class="form" id="fmontar">
       <fieldset><legend>Turma</legend><div class="opts">
         <label><input type="radio" name="idade" value="ini" checked><span>Anos iniciais</span></label>
@@ -409,29 +406,55 @@ dl.ficha dt{font-weight:600}dl.ficha dd{margin:0}
 
 <style>
 footer{background:var(--dark);color:var(--on-dark);padding:48px 0;font-size:15px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+footer .wrap{display:grid;gap:28px}
+footer .projeto{display:grid;grid-template-columns:200px minmax(0,640px);gap:28px;align-items:center}
+footer .logo-projeto{display:block;width:100%;height:auto}
+@media(max-width:600px){footer .projeto{grid-template-columns:1fr;gap:16px}footer .logo-projeto{width:200px}}
 footer p{color:#cfc8ba}
-.logos{display:flex;flex-wrap:wrap;gap:12px}
-.logos span{border:1px dashed #ffffff66;border-radius:8px;padding:14px 16px;font-size:14px;color:#cfc8ba}
-@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+/* Régua oficial de logos: fundo branco obrigatório porque os textos das marcas são escuros */
+.logos{background:#fff;border-radius:10px;padding:clamp(12px,2.5vw,24px) clamp(14px,3vw,32px)}
+.logos img{display:block;width:100%;height:auto}
 @media print{
- header.top,.skip,.btns,#printmsg,.esc,.tools,.quiz,#montar,#quadra{display:none!important}
- :root{--bg:#fff;--ink:#000;--ochre:#f3f0ea;--fs:11pt}
+ header.top,.skip,.btns,#printmsg,.esc,.tools,#montar,#quadra{display:none!important}
+ :root{--bg:#fff;--ink:#000;--ochre:#f3f0ea;--fs:11pt!important}
  .hero,#rito,footer{background:#fff!important;color:#000!important}.hero p,#rito p,footer p,.aviso{color:#000!important}
  .hero .pat{display:none}.hero .grid{min-height:0;grid-template-columns:1fr}
  section{padding:18pt 0}.jogo,.etapa{break-inside:avoid}
  #jogos,#aula,#documentario,#glossario{break-before:page}
  a{color:#000}
+ footer strong{color:#000!important}
+ footer .projeto{grid-template-columns:110pt minmax(0,1fr)!important;gap:14pt}footer .logo-projeto{width:100%!important}
+ .ficha-acoes{display:none!important}
+ .so-print{display:block;font-size:9pt;margin:14pt 0 0;padding-top:6pt;border-top:1px solid #999}
+ /* Impressão parcial: uma ficha só (data-print=ficha) ou só o roteiro (data-print=plano). O rodapé com as logomarcas continua. */
+ :root[data-print] main>section:not(.p-alvo){display:none!important}
+ :root[data-print] main>section.p-alvo{break-before:auto!important;padding:0}
+ :root[data-print=ficha] #jogos .wrap>:not(#fichas),:root[data-print=ficha] .jogo:not(.p-alvo){display:none!important}
+ :root[data-print=ficha] .jogo{border-top:0;padding-top:0;gap:10pt}
+ :root[data-print=ficha] .jogo .ico{width:56pt}
+ :root[data-print=ficha] .jogo .cols{grid-template-columns:1fr 1fr;gap:16pt}
+ :root[data-print=ficha]{--fs:10.5pt!important}
+ :root[data-print] footer{padding:0;font-size:8.5pt;break-inside:avoid}
+ :root[data-print] footer .wrap{gap:10pt}
+ :root[data-print] footer .projeto{grid-template-columns:80pt minmax(0,1fr)!important;gap:12pt}:root[data-print] footer p{margin:0 0 4pt}
+ .logos{padding:0}
+ :root[data-print=plano] #montar{display:block!important;background:#fff!important;color:#000!important}
+ :root[data-print=plano] #montar .wrap>:not(#plano),:root[data-print=plano] .plano .acoes,:root[data-print=plano] #copmsg{display:none!important}
+ :root[data-print=plano] .plano{padding:0;background:#fff}
+ .plano .bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
 <footer>
   <div class="wrap">
-    <div>
+    <div class="projeto">
+      <img class="logo-projeto" src="img/logo-projeto.png" width="640" height="418" alt="Ancestralidade e Movimento: a força dos jogos tradicionais indígenas nas escolas Potiguara">
+      <div>
       <p><strong style="color:var(--on-dark)">Ancestralidade e Movimento</strong>: projeto contemplado pelo Edital de Chamamento Público nº 013/2025 da Secretaria de Estado da Cultura da Paraíba, com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB, Lei nº 14.399/2022).</p>
       <p>Conteúdo em revisão pelas lideranças e pela comunidade escolar Potiguara.</p>
+      </div>
     </div>
-    <div class="logos" aria-label="Espaço para logomarcas">
-      <span>Logo do projeto</span><span>PNAB / Ministério da Cultura</span><span>Governo da Paraíba / Secult-PB</span>
+    <div class="logos">
+      <img src="img/logos-realizacao.png" width="2576" height="221" alt="Fundo de Incentivo à Cultura Augusto dos Anjos (FIC); Política Nacional Aldir Blanc (PNAB); Secretaria de Estado da Cultura, Governo da Paraíba; Ministério da Cultura, Governo do Brasil.">
     </div>
   </div>
 </footer>
@@ -484,6 +507,15 @@ const jogos=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const endereco=location.protocol.startsWith('http')?location.origin+location.pathname:'';
+/* Impressão parcial: marca a seção/elemento alvo, imprime e desfaz depois */
+const imprimirParte=(modo,secao,alvo)=>{
+ const el=[secao,alvo].filter(Boolean);
+ document.documentElement.dataset.print=modo;el.forEach(x=>x.classList.add('p-alvo'));
+ const limpar=()=>{delete document.documentElement.dataset.print;el.forEach(x=>x.classList.remove('p-alvo'))};
+ window.addEventListener('afterprint',limpar,{once:true});
+ try{window.print()}catch(e){limpar()}
+};
 document.getElementById('escolha').innerHTML=jogos.map(j=>`<a href="#${j.id}"><span class="ico" style="width:34px;border-radius:50%">${ic[j.ic]}</span>${esc(j.nome)}</a>`).join('');
 document.getElementById('fichas').innerHTML=jogos.map(j=>`
 <article class="jogo" id="${j.id}" aria-labelledby="${j.id}-t">
@@ -498,9 +530,12 @@ document.getElementById('fichas').innerHTML=jogos.map(j=>`
   </div>
   <div class="bloco" style="margin-top:20px"><h4>Segurança</h4><p style="margin:0">${esc(j.cuidado)}</p></div>
   <div class="perg"><h4>Para a roda de conversa</h4>${li(j.perg)}</div>
-  <div class="quiz" data-j="${j.id}"></div>
+  <div class="ficha-acoes"><button class="btn-ficha" type="button" data-imprimir="${j.id}">Imprimir esta ficha<span class="sr"> (${esc(j.nome)})</span></button></div>
+  <p class="so-print">Ficha do Miniguia dos jogos tradicionais Potiguara${endereco?' · '+esc(endereco):''}</p>
  </div>
 </article>`).join('');
+document.getElementById('fichas').addEventListener('click',e=>{const b=e.target.closest('[data-imprimir]');if(!b)return;
+ imprimirParte('ficha',document.getElementById('jogos'),document.getElementById(b.dataset.imprimir))});
 
 const seq=[
 ['Aula 1','Antes do filme','Pergunte o que a turma sabe sobre os jogos da aldeia e quem já participou ou assistiu aos JIP. Anote as respostas num cartaz.'],
@@ -530,47 +565,6 @@ const glos=[
 ];
 document.getElementById('glos').innerHTML=glos.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('');
 
-
-const quiz={
-'corrida-de-tora':[
- ['Quanto pesa, em média, a tora usada nos JIP?',['Cerca de 10 kg','Cerca de 50 kg','Cerca de 100 kg'],1,'A tora tem cerca de 50 kg. Por isso, na escola, usamos objetos bem mais leves.'],
- ['Onde a dupla troca quem carrega a tora?',['Na grande área do campo','No meio do campo','Na linha lateral'],0,'A largada é no meio do campo e a troca acontece na grande área.'],
- ['De onde vem a madeira das toras?',['É comprada na cidade','Da aldeia que recebe os jogos','Cada dupla traz a sua'],1,'As toras são feitas com madeiras da aldeia anfitriã.']],
-'cabo-de-guerra':[
- ['Quantas pessoas formam cada equipe nos JIP?',['Três','Cinco','Dez'],1,'São cinco participantes de cada lado da corda.'],
- ['O que marca o limite de onde cada equipe pode segurar?',['Uma fita no centro da corda','Um nó na ponta','Uma linha no chão'],0,'Uma fita no centro da corda marca esse limite.'],
- ['Como são formadas as disputas?',['Equipes mistas','Homens contra homens e mulheres contra mulheres','Só homens'],1,'As disputas são separadas: homens contra homens e mulheres contra mulheres.']],
-'arco-e-flecha':[
- ['Quem vence a prova de arco e flecha?',['Quem atira mais longe','Quem acerta mais perto do centro do alvo','Quem atira mais rápido'],1,'Vence a flecha mais próxima do centro do alvo.'],
- ['De quem é o arco usado na prova?',['É emprestado pela organização','É do próprio participante','É sorteado'],1,'Cada participante usa o seu próprio arco e a sua flecha.'],
- ['Quantos representantes cada aldeia escolhe?',['Um','Três','Cinco'],0,'Cada aldeia escolhe um representante.']],
-'arremesso-de-lanca':[
- ['Quantos arremessos cada atleta faz?',['Um','Dois','Três'],2,'Cada atleta tem direito a três arremessos.'],
- ['Quem vence o arremesso de lança?',['Quem lança mais longe','Quem acerta um alvo','Quem lança mais alto'],0,'Vence quem lançar a lança na maior distância.'],
- ['Quem faz as lanças?',['Uma fábrica de material esportivo','Artesãos Potiguara, com madeira rígida','Os próprios juízes'],1,'As lanças são feitas à mão por artesãos Potiguara.']],
-'canoagem':[
- ['Como é disputada a canoagem nos JIP?',['Sozinho','Em dupla','Em equipes de cinco'],1,'A prova é disputada em duplas.'],
- ['Qual prova de canoagem existe nos JIP?',['Slalom','Velocidade','Resistência'],1,'Nos JIP só existe a prova de velocidade.'],
- ['O que a canoagem tem de diferente das outras provas dos JIP?',['É a única que também está nos Jogos Olímpicos','É a única disputada à noite','É a única sem regras'],0,'Entre as provas específicas dos JIP, a canoagem é a única presente nos Jogos Olímpicos.']]
-};
-document.querySelectorAll('.quiz').forEach(box=>{
- const qs=quiz[box.dataset.j];let i=0,acertos=0;
- const draw=()=>{
-  if(i>=qs.length){box.innerHTML=`<h4>Quiz</h4><p class="q">Você acertou ${acertos} de ${qs.length}.</p><div class="nav"><span></span><button type="button" data-r>Jogar de novo</button></div>`;return}
-  const [q,alts,c,ex]=qs[i];
-  box.innerHTML=`<h4>Quiz · pergunta ${i+1} de ${qs.length}</h4><p class="q">${esc(q)}</p><div class="alts">${alts.map((a,k)=>`<button type="button" data-k="${k}">${esc(a)}</button>`).join('')}</div><p class="fb" role="status"></p>`;
-  box.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{
-   const k=+b.dataset.k;box.querySelectorAll('[data-k]').forEach(x=>{x.disabled=true;if(+x.dataset.k===c)x.classList.add('ok')});
-   if(k===c)acertos++;else b.classList.add('no');
-   box.querySelector('.fb').textContent=(k===c?'Isso! ':'Não foi dessa vez. ')+ex;
-   box.insertAdjacentHTML('beforeend',`<div class="nav"><span>${acertos} acerto${acertos===1?'':'s'}</span><button type="button" data-n>${i+1<qs.length?'Próxima':'Ver resultado'}</button></div>`);
-   box.querySelector('[data-n]').addEventListener('click',()=>{i++;draw();box.querySelector('button')?.focus()});
-  }));
- };
- box.addEventListener('click',e=>{if(e.target.matches('[data-r]')){i=0;acertos=0;draw()}});
- draw();
-});
-
 /* Montador de aula */
 const perfil={
 'corrida-de-tora':{esp:['campo','quadra','patio'],min:20,ini:'Use um objeto bem leve e percursos curtos.'},
@@ -597,12 +591,24 @@ const montar=()=>{
   <div class="bar" aria-hidden="true">${linhas.map(l=>`<i style="width:${l[0]/T*100}%;background:${l[3]}"></i>`).join('')}</div>
   ${linhas.map(l=>`<div class="linha"><div class="min">${l[0]} min</div><div><strong>${esc(l[1])}</strong><p>${esc(l[2])}</p></div></div>`).join('')}
   ${esc2.length?`<p style="margin-top:14px">Materiais: ${esc([...new Set(esc2.flatMap(j=>j.mat))].join(', '))}.</p>`:''}
-  <div class="acoes"><button class="btn pri" type="button" id="copiar">Copiar roteiro</button>${esc2.map(j=>`<a class="btn sec" href="#${j.id}">Ver ficha: ${esc(j.nome)}</a>`).join('')}</div><p id="copmsg" role="status" style="margin:8px 0 0;font-size:14px"></p>`;
- textoPlano=`Aula de ${T} minutos – ${nomeId[id]} – ${nomeEsp[es]}\n`+linhas.map(l=>`${l[0]} min – ${l[1]}: ${l[2]}`).join('\n');
+  <p class="so-print">Roteiro montado no Miniguia dos jogos tradicionais Potiguara${endereco?' · '+esc(linkAula()):''}</p>
+  <div class="acoes"><button class="btn pri" type="button" id="copiar">Copiar roteiro</button><button class="btn sec" type="button" id="compartilhar">Enviar esta aula</button><button class="btn sec" type="button" id="imprimirPlano">Imprimir roteiro</button>${esc2.map(j=>`<a class="btn sec" href="#${j.id}">Ver ficha: ${esc(j.nome)}</a>`).join('')}</div><p id="copmsg" role="status" style="margin:8px 0 0;font-size:14px"></p>`;
+ textoPlano=`Aula de ${T} minutos – ${nomeId[id]} – ${nomeEsp[es]}\n`+linhas.map(l=>`${l[0]} min – ${l[1]}: ${l[2]}`).join('\n')+(endereco?`\n\nVeja no miniguia: ${linkAula()}`:'');
 };
+/* Link que guarda as escolhas: ?turma=ini&espaco=quadra&tempo=50#montar */
+const linkAula=()=>{const d=new FormData(fm),u=new URLSearchParams({turma:d.get('idade'),espaco:d.get('esp'),tempo:d.get('tempo')});return endereco+'?'+u+'#montar'};
+{const q=new URLSearchParams(location.search);
+ [['idade','turma'],['esp','espaco'],['tempo','tempo']].forEach(([campo,p])=>{const r=q.get(p)&&fm.querySelector(`input[name="${campo}"][value="${CSS.escape(q.get(p))}"]`);if(r)r.checked=true})}
 fm.addEventListener('change',montar);
-plano.addEventListener('click',async e=>{if(e.target.id!=='copiar')return;const m=document.getElementById('copmsg');
- try{await navigator.clipboard.writeText(textoPlano);m.textContent='Roteiro copiado.'}catch(err){m.textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.'}});
+const copiarTexto=async(txt,ok)=>{const m=document.getElementById('copmsg');
+ try{await navigator.clipboard.writeText(txt);m.textContent=ok}catch(err){m.textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.'}};
+plano.addEventListener('click',async e=>{const id=e.target.id;
+ if(id==='copiar')copiarTexto(textoPlano,'Roteiro copiado.');
+ else if(id==='imprimirPlano')imprimirParte('plano',document.getElementById('montar'));
+ else if(id==='compartilhar'){
+  if(navigator.share){try{await navigator.share({title:'Roteiro de aula · Miniguia Potiguara',text:textoPlano})}catch(err){}}
+  else copiarTexto(textoPlano,'Roteiro e link copiados. Cole na conversa com quem vai receber.');
+ }});
 montar();
 
 /* Cronômetro */
@@ -638,6 +644,8 @@ document.getElementById('imprimir').addEventListener('click',()=>{
  document.getElementById('printmsg').textContent='Na janela que abrir, escolha "Salvar como PDF". Se nada abrir, use Ctrl+P (⌘+P no Mac).';
  try{window.print()}catch(e){}
 });
+/* Guarda o site no aparelho para abrir sem internet (só funciona em http/https, não em file://) */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
