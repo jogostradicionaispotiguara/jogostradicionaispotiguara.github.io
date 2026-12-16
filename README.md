@@ -36,6 +36,10 @@ Cada ficha de jogo tem o botão **Imprimir esta ficha** (sai numa página, com o
 
 Placar e tabela ficam guardados só no aparelho (localStorage `mg-placar` e `mg-medidas`).
 
+## Desafio da lança
+
+Jogo no próprio site (seção `#jogo-lanca`): o estudante ajusta ângulo e força e faz três arremessos por rodada, valendo o mais longe, como nos JIP. O vento muda a cada rodada. É uma simulação simples (gravidade e resistência do ar), sem desenho de pessoas, pensada como ponte para a prática na quadra e para a Matemática/Física. Funciona com teclado, anuncia cada marca para leitores de tela e não anima quando o aparelho pede menos movimento. O recorde fica só no aparelho (localStorage `mg-lanca`). Não aparece no PDF.
+
 ## Funcionar sem internet
 
 O site guarda uma cópia no aparelho depois do primeiro acesso (service worker em `sw.js`) e pode ser instalado no celular como app (`manifest.webmanifest`). A fonte Archivo fica em `fonts/` (licença OFL).

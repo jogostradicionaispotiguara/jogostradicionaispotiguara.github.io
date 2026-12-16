@@ -64,7 +64,7 @@ nav a:hover{background:#ffffff1a}
   <div class="wrap">
     <a class="brand" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 2h14l7 12-7 12H7L0 14z" fill="#a8301b"/><path d="M10 8h8l4 6-4 6h-8l-4-6z" fill="none" stroke="#f6f3ec" stroke-width="2"/></svg>Miniguia Potiguara</a>
     <nav class="scroll" aria-label="Seções do guia">
-      <a href="#apresentacao">Apresentação</a><a href="#povo">O povo Potiguara</a><a href="#jogos">Os jogos</a><a href="#aula">Na sala de aula</a><a href="#montar">Monte sua aula</a><a href="#quadra">Na quadra</a><a href="#documentario">Documentário</a><a href="#glossario">Glossário</a><a href="#referencias">Referências</a>
+      <a href="#apresentacao">Apresentação</a><a href="#povo">O povo Potiguara</a><a href="#jogos">Os jogos</a><a href="#aula">Na sala de aula</a><a href="#montar">Monte sua aula</a><a href="#quadra">Na quadra</a><a href="#jogo-lanca">Desafio da lança</a><a href="#documentario">Documentário</a><a href="#glossario">Glossário</a><a href="#referencias">Referências</a>
     </nav>
     <div class="tools" role="group" aria-label="Tamanho do texto">
       <button type="button" id="fmenos" aria-label="Diminuir texto">A−</button>
@@ -462,6 +462,65 @@ legend{font-weight:800;margin-bottom:10px}
 </section>
 
 <style>
+#jogo-lanca{background:var(--ochre)}
+.jl{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:start}
+.jl-campo{position:relative;background:var(--bg);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.jl-campo canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.jl-vento{position:absolute;top:10px;right:12px;margin:0;background:var(--bg);padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:15px;font-weight:600}
+.jl-ctl{display:grid;gap:18px}
+.jl-ctl label{display:flex;justify-content:space-between;font-weight:700}
+.jl-ctl output{font-variant-numeric:tabular-nums}
+.jl-ctl input[type=range]{width:100%;height:44px;margin:0;accent-color:#c23b22}
+.jl-ctl .btn{justify-content:center}
+.jl-marcas{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.jl-marcas li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.jl-marcas li.vazio{color:var(--soft);border-style:dashed}
+.jl-marcas li.melhor{border-color:var(--red)}
+.jl-marcas li.melhor b::after{content:" (melhor)";font-weight:400;color:var(--soft)}
+.jl-marcas small{color:var(--soft)}
+.jl-recorde{font-size:15px;color:var(--soft);margin:0}
+.jl-pensar{margin-top:32px;border-top:2px solid var(--ink);padding-top:20px}
+.jl-pensar ul{padding-left:1.2em;max-width:68ch}
+.jl-pensar .btn-ficha{line-height:1.3;padding-block:8px}
+@media(max-width:900px){.jl{grid-template-columns:1fr}}
+</style>
+<section id="jogo-lanca" aria-labelledby="jl-t">
+  <div class="wrap">
+    <h2 id="jl-t">Desafio da lança</h2>
+    <p>Um jogo para testar ideias antes de ir para a quadra. Ajuste o <strong>ângulo</strong> e a <strong>força</strong> e arremesse. Como nos Jogos Indígenas Potiguara, cada rodada tem <strong>três arremessos</strong> e vale o mais longe. A cada rodada o vento muda.</p>
+    <div class="jl">
+      <div>
+        <div class="jl-campo">
+          <canvas id="jlCanvas" width="900" height="380" role="img" aria-label="Campo de arremesso visto de lado. As marcas de cada arremesso estão na lista ao lado."></canvas>
+          <p class="jl-vento" id="jlVento"></p>
+        </div>
+        <p class="nota-local">Simulação simplificada: a lança de verdade, feita por artesãos Potiguara em madeira rígida, também gira e plana no ar.</p>
+      </div>
+      <div class="jl-ctl">
+        <div><label for="jlAng">Ângulo <output id="jlAngV" for="jlAng"></output></label>
+          <input type="range" id="jlAng" min="10" max="80" step="1" value="30"></div>
+        <div><label for="jlForca">Força <output id="jlForcaV" for="jlForca"></output></label>
+          <input type="range" id="jlForca" min="10" max="100" step="1" value="60"></div>
+        <button class="btn pri" type="button" id="jlBtn">Arremessar</button>
+        <ol class="jl-marcas" id="jlMarcas" aria-label="Arremessos desta rodada"></ol>
+        <p class="jl-recorde" id="jlRecorde"></p>
+        <p class="sr" id="jlAnuncio" role="status"></p>
+      </div>
+    </div>
+    <div class="jl-pensar">
+      <h3>Para pensar com a turma</h3>
+      <ul>
+        <li>Com a mesma força, qual ângulo levou a lança mais longe? Anote e compare com os colegas.</li>
+        <li>Quando o vento vira contra, o melhor ângulo continua o mesmo?</li>
+        <li>No jogo, a força é só um número. Na quadra, o que dá força ao arremesso: a corrida, o braço, o corpo todo?</li>
+        <li>No ensino médio, dá para ligar o jogo ao lançamento oblíquo da Física.</li>
+      </ul>
+      <p><a class="btn-ficha" href="#medidas" data-prova="lanca" id="jlTabela">Depois, anote as marcas reais na tabela da turma</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
 #documentario{background:var(--ochre)}
 .doc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
 .video{aspect-ratio:16/9;background:var(--dark);border-radius:12px;display:grid;place-items:center;color:var(--on-dark);text-align:center;padding:20px}
@@ -542,7 +601,7 @@ footer p{color:#cfc8ba}
 .logos{background:#fff;border-radius:10px;padding:clamp(12px,2.5vw,24px) clamp(14px,3vw,32px)}
 .logos img{display:block;width:100%;height:auto}
 @media print{
- header.top,.skip,.btns,.esc,.tools,#montar,#quadra{display:none!important}
+ header.top,.skip,.btns,.esc,.tools,#montar,#quadra,#jogo-lanca{display:none!important}
  :root{--bg:#fff;--ink:#000;--ochre:#f3f0ea;--fs:11pt!important}
  .hero,#rito,footer{background:#fff!important;color:#000!important}.hero p,#rito p,footer p{color:#000!important}
  .hero .pat{display:none}.hero .grid{min-height:0;grid-template-columns:1fr}
@@ -670,7 +729,7 @@ document.getElementById('fichas').innerHTML=jogos.map(j=>`
   </div>
   <div class="bloco" style="margin-top:20px"><h4>Segurança</h4><p style="margin:0">${esc(j.cuidado)}</p></div>
   <div class="perg"><h4>Para a roda de conversa</h4>${li(j.perg)}</div>
-  <div class="ficha-acoes"><button class="btn-ficha" type="button" data-imprimir="${j.id}">Imprimir esta ficha<span class="sr"> (${esc(j.nome)})</span></button>${{'arremesso-de-lanca':'lanca','arco-e-flecha':'arco'}[j.id]?`<a class="btn-ficha" href="#medidas" data-prova="${{'arremesso-de-lanca':'lanca','arco-e-flecha':'arco'}[j.id]}">Anotar as marcas da turma</a>`:''}</div>
+  <div class="ficha-acoes"><button class="btn-ficha" type="button" data-imprimir="${j.id}">Imprimir esta ficha<span class="sr"> (${esc(j.nome)})</span></button>${{'arremesso-de-lanca':'lanca','arco-e-flecha':'arco'}[j.id]?`<a class="btn-ficha" href="#medidas" data-prova="${{'arremesso-de-lanca':'lanca','arco-e-flecha':'arco'}[j.id]}">Anotar as marcas da turma</a>`:''}${j.id==='arremesso-de-lanca'?'<a class="btn-ficha" href="#jogo-lanca">Jogar o desafio da lança</a>':''}</div>
   <p class="so-print">Ficha do Miniguia dos jogos tradicionais Potiguara${endereco?' · '+esc(endereco):''}</p>
  </div>
 </article>`).join('');
@@ -885,6 +944,76 @@ const setFs=v=>{fs=Math.min(24,Math.max(15,v));document.documentElement.style.se
 setFs(fs);
 document.getElementById('fmais').addEventListener('click',()=>setFs(fs+1));
 document.getElementById('fmenos').addEventListener('click',()=>setFs(fs-1));
+/* Desafio da lança: simulação de arremesso (3 tentativas, vale a maior distância) */
+{
+const cv=$('jlCanvas'),cx=cv.getContext('2d'),ang=$('jlAng'),forca=$('jlForca'),btn=$('jlBtn');
+const G=9.8,H0=1.7,K=.035,CAMPO=60,ALT=26;
+const calmo=matchMedia('(prefers-reduced-motion: reduce)');
+const fmtM=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+let rec=0;try{rec=+localStorage.getItem('mg-lanca')||0}catch(e){}
+let rod,voo=null,cores={};
+const sonda=document.createElement('span');sonda.hidden=true;cv.parentNode.append(sonda);
+const ler=v=>{sonda.style.color=`var(${v})`;return getComputedStyle(sonda).color};
+const lerCores=()=>{cores={ink:ler('--ink'),soft:ler('--soft'),line:ler('--line'),red:ler('--red'),bg:ler('--bg'),chao:ler('--ochre')}};
+/* Trajetória com resistência do ar simples (relativa ao vento) */
+const trajetoria=(a,f,w)=>{const v=8+f/100*14,r=a*Math.PI/180;let x=0,y=H0,vx=v*Math.cos(r),vy=v*Math.sin(r),t=0;const dt=1/120,pts=[[0,y,vx,vy]];
+ while(y>0&&t<10){const ox=x,oy=y;vx+=-K*(vx-w)*dt;vy+=(-G-K*vy)*dt;x+=vx*dt;y+=vy*dt;t+=dt;
+  if(y<=0){const k=oy/(oy-y);x=ox+(x-ox)*k;y=0}pts.push([x,y,vx,vy])}
+ return{pts,dist:Math.max(0,x)}};
+let W,H,esc,x0,yc;
+const medir=()=>{const w=cv.clientWidth||900;const dpr=Math.min(2,devicePixelRatio||1);W=w;H=Math.round(w*.42);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+ x0=Math.max(28,W*.05);yc=H-Math.max(30,H*.12);esc=(W-x0-16)/CAMPO};
+const P=(x,y)=>[x0+x*esc,yc-y*esc];
+const hex=(x,y,r)=>{cx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i;cx[i?'lineTo':'moveTo'](x+r*Math.cos(a),y+r*Math.sin(a))}cx.closePath()};
+const lancaEm=(x,y,vx,vy,cor)=>{const [px,py]=P(x,y),L=Math.max(26,2.4*esc),n=Math.hypot(vx,vy)||1,dx=vx/n*L/2,dy=-vy/n*L/2;
+ cx.strokeStyle=cor;cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(px-dx,py-dy);cx.lineTo(px+dx,py+dy);cx.stroke();
+ cx.fillStyle=cor;cx.beginPath();const ux=dx/(L/2),uy=dy/(L/2);cx.moveTo(px+dx+ux*8,py+dy+uy*8);cx.lineTo(px+dx-uy*4,py+dy+ux*4);cx.lineTo(px+dx+uy*4,py+dy-ux*4);cx.fill()};
+const linha=(pts,ate,cor,larg,trac)=>{cx.strokeStyle=cor;cx.lineWidth=larg;cx.setLineDash(trac||[]);cx.beginPath();
+ for(let i=0;i<=ate&&i<pts.length;i++){const [px,py]=P(pts[i][0],pts[i][1]);cx[i?'lineTo':'moveTo'](px,py)}cx.stroke();cx.setLineDash([])};
+const desenhar=()=>{cx.clearRect(0,0,W,H);
+ /* chão e marcações a cada 10 m */
+ cx.fillStyle=cores.chao;cx.fillRect(0,yc,W,H-yc);cx.strokeStyle=cores.ink;cx.lineWidth=2;cx.beginPath();cx.moveTo(0,yc);cx.lineTo(W,yc);cx.stroke();
+ cx.font=`600 ${W<500?11:13}px Archivo,sans-serif`;cx.textAlign='center';cx.textBaseline='top';
+ for(let m=10;m<=CAMPO;m+=10){const [px]=P(m,0);cx.strokeStyle=cores.line;cx.lineWidth=1;cx.beginPath();cx.moveTo(px,yc);cx.lineTo(px,yc-esc*ALT);cx.stroke();
+  cx.fillStyle=cores.soft;if(m<CAMPO)cx.fillText(m+' m',px,yc+8)}
+ /* linha de arremesso e marcador hexagonal */
+ cx.strokeStyle=cores.red;cx.lineWidth=3;cx.beginPath();cx.moveTo(x0,yc);cx.lineTo(x0,yc+14);cx.stroke();
+ hex(x0,yc-H0*esc/2,Math.max(7,H0*esc/2.2));cx.fillStyle=cores.ink;cx.fill();
+ /* arremessos anteriores da rodada */
+ rod.marcas.forEach((m,i)=>{linha(m.pts,m.pts.length,cores.line,2,[5,5]);const [px]=P(m.dist,0),best=m===melhor();
+  cx.fillStyle=best?cores.red:cores.soft;cx.fillRect(px-1.5,yc-18,3,18);hex(px,yc-24,8);cx.fill();cx.fillStyle=cores.bg;cx.textBaseline='middle';cx.font='700 10px Archivo,sans-serif';cx.fillText(i+1,px,yc-24);cx.textBaseline='top'});
+ if(voo){linha(voo.pts,voo.i,cores.red,2);const p=voo.pts[Math.min(voo.i,voo.pts.length-1)];lancaEm(p[0],p[1],p[2],p[3],cores.ink)}
+ else if(rod.marcas.length<3){/* mira: direção = ângulo, comprimento = força */
+  const r=ang.value*Math.PI/180,L=(14+forca.value*.5)*Math.max(.6,esc/15),[px,py]=P(0,H0);
+  cx.strokeStyle=cores.soft;cx.lineWidth=2;cx.setLineDash([4,5]);cx.beginPath();cx.moveTo(px,py);cx.lineTo(px+Math.cos(r)*L,py-Math.sin(r)*L);cx.stroke();cx.setLineDash([]);
+  lancaEm(0,H0,Math.cos(r),Math.sin(r),cores.ink)}};
+const melhor=()=>rod.marcas.reduce((b,m)=>!b||m.dist>b.dist?m:b,null);
+const textoVento=w=>w===0?'Sem vento':`Vento ${w>0?'a favor':'contra'}: ${Math.abs(w)} m/s ${w>0?'→':'←'}`;
+const lista=()=>{const b=melhor();$('jlMarcas').innerHTML=[0,1,2].map(i=>{const m=rod.marcas[i];
+  return m?`<li class="${m===b?'melhor':''}"><b>${i+1}º: ${fmtM(m.dist)} m</b><small>${m.a}°, força ${m.f}</small></li>`:`<li class="vazio">${i+1}º arremesso</li>`}).join('');
+ $('jlRecorde').textContent=rec?`Recorde neste aparelho: ${fmtM(rec)} m`:'';
+ btn.textContent=rod.marcas.length<3?'Arremessar':'Nova rodada';
+ cv.setAttribute('aria-label',`Campo de arremesso visto de lado, ${textoVento(rod.vento).toLowerCase()}. `+(rod.marcas.length?`Arremessos: ${rod.marcas.map(m=>fmtM(m.dist)+' m').join(', ')}.`:'Nenhum arremesso ainda.'))};
+const novaRodada=()=>{const ventos=[-3,-2,-1,0,1,2,3];rod={vento:ventos[Math.floor(Math.random()*ventos.length)],marcas:[]};
+ $('jlVento').textContent=textoVento(rod.vento);lista();desenhar()};
+const fim=m=>{voo=null;rod.marcas.push(m);const n=rod.marcas.length,b=melhor();let msg=`${n}º arremesso: ${fmtM(m.dist)} metros.`;
+ if(m.dist>rec){rec=m.dist;try{localStorage.setItem('mg-lanca',rec)}catch(e){}msg+=' Novo recorde!'}
+ if(n===3)msg+=` Fim da rodada. Melhor marca: ${fmtM(b.dist)} metros.`;
+ btn.disabled=false;ang.disabled=forca.disabled=false;lista();desenhar();$('jlAnuncio').textContent=msg};
+const arremessar=()=>{if(voo)return;if(rod.marcas.length>=3){novaRodada();$('jlAnuncio').textContent='Nova rodada. '+textoVento(rod.vento)+'.';return}
+ lerCores();const a=+ang.value,f=+forca.value,t=trajetoria(a,f,rod.vento),m={a,f,dist:t.dist,pts:t.pts};
+ if(calmo.matches){fim(m);return}
+ btn.disabled=ang.disabled=forca.disabled=true;voo={pts:t.pts,i:0};const ini=performance.now();
+ const passo=agora=>{voo.i=Math.floor((agora-ini)/1000*120*1.4);desenhar();if(voo.i<t.pts.length)requestAnimationFrame(passo);else fim(m)};
+ requestAnimationFrame(passo)};
+const mostrarV=()=>{$('jlAngV').textContent=ang.value+'°';$('jlForcaV').textContent=forca.value+'%';ang.setAttribute('aria-valuetext',ang.value+' graus');if(!voo&&rod)desenhar()};
+ang.addEventListener('input',mostrarV);forca.addEventListener('input',mostrarV);btn.addEventListener('click',arremessar);
+$('jlTabela').addEventListener('click',()=>setProva('lanca'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{lerCores();desenhar()});
+new ResizeObserver(()=>{if(Math.abs((cv.clientWidth||0)-W)>2){medir();desenhar()}}).observe(cv);
+lerCores();medir();novaRodada();mostrarV();
+}
 /* Guarda o site no aparelho para abrir sem internet (só funciona em http/https, não em file://) */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
