@@ -948,7 +948,6 @@ document.getElementById('fmenos').addEventListener('click',()=>setFs(fs-1));
 {
 const cv=$('jlCanvas'),cx=cv.getContext('2d'),ang=$('jlAng'),forca=$('jlForca'),btn=$('jlBtn');
 const G=9.8,H0=1.7,K=.035,CAMPO=60,ALT=26;
-const calmo=matchMedia('(prefers-reduced-motion: reduce)');
 const fmtM=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
 let rec=0;try{rec=+localStorage.getItem('mg-lanca')||0}catch(e){}
 let rod,voo=null,cores={};
@@ -966,9 +965,9 @@ const medir=()=>{const w=cv.clientWidth||900;const dpr=Math.min(2,devicePixelRat
  x0=Math.max(28,W*.05);yc=H-Math.max(30,H*.12);esc=(W-x0-16)/CAMPO};
 const P=(x,y)=>[x0+x*esc,yc-y*esc];
 const hex=(x,y,r)=>{cx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i;cx[i?'lineTo':'moveTo'](x+r*Math.cos(a),y+r*Math.sin(a))}cx.closePath()};
-const lancaEm=(x,y,vx,vy,cor)=>{const [px,py]=P(x,y),L=Math.max(26,2.4*esc),n=Math.hypot(vx,vy)||1,dx=vx/n*L/2,dy=-vy/n*L/2;
- cx.strokeStyle=cor;cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(px-dx,py-dy);cx.lineTo(px+dx,py+dy);cx.stroke();
- cx.fillStyle=cor;cx.beginPath();const ux=dx/(L/2),uy=dy/(L/2);cx.moveTo(px+dx+ux*8,py+dy+uy*8);cx.lineTo(px+dx-uy*4,py+dy+ux*4);cx.lineTo(px+dx+uy*4,py+dy-ux*4);cx.fill()};
+const lancaEm=(x,y,vx,vy,cor)=>{const [px,py]=P(x,y),L=Math.max(40,3*esc),n=Math.hypot(vx,vy)||1,dx=vx/n*L/2,dy=-vy/n*L/2;
+ cx.strokeStyle=cor;cx.lineWidth=4;cx.lineCap='round';cx.beginPath();cx.moveTo(px-dx,py-dy);cx.lineTo(px+dx,py+dy);cx.stroke();
+ cx.fillStyle=cor;cx.beginPath();const ux=dx/(L/2),uy=dy/(L/2);cx.moveTo(px+dx+ux*11,py+dy+uy*11);cx.lineTo(px+dx-uy*5,py+dy+ux*5);cx.lineTo(px+dx+uy*5,py+dy-ux*5);cx.fill()};
 const linha=(pts,ate,cor,larg,trac)=>{cx.strokeStyle=cor;cx.lineWidth=larg;cx.setLineDash(trac||[]);cx.beginPath();
  for(let i=0;i<=ate&&i<pts.length;i++){const [px,py]=P(pts[i][0],pts[i][1]);cx[i?'lineTo':'moveTo'](px,py)}cx.stroke();cx.setLineDash([])};
 const desenhar=()=>{cx.clearRect(0,0,W,H);
@@ -983,7 +982,7 @@ const desenhar=()=>{cx.clearRect(0,0,W,H);
  /* arremessos anteriores da rodada */
  rod.marcas.forEach((m,i)=>{linha(m.pts,m.pts.length,cores.line,2,[5,5]);const [px]=P(m.dist,0),best=m===melhor();
   cx.fillStyle=best?cores.red:cores.soft;cx.fillRect(px-1.5,yc-18,3,18);hex(px,yc-24,8);cx.fill();cx.fillStyle=cores.bg;cx.textBaseline='middle';cx.font='700 10px Archivo,sans-serif';cx.fillText(i+1,px,yc-24);cx.textBaseline='top'});
- if(voo){linha(voo.pts,voo.i,cores.red,2);const p=voo.pts[Math.min(voo.i,voo.pts.length-1)];lancaEm(p[0],p[1],p[2],p[3],cores.ink)}
+ if(voo){linha(voo.pts,voo.i,cores.red,3);const p=voo.pts[Math.min(voo.i,voo.pts.length-1)];lancaEm(p[0],p[1],p[2],p[3],cores.ink)}
  else if(rod.marcas.length<3){/* mira: direção = ângulo, comprimento = força */
   const r=ang.value*Math.PI/180,L=(14+forca.value*.5)*Math.max(.6,esc/15),[px,py]=P(0,H0);
   cx.strokeStyle=cores.soft;cx.lineWidth=2;cx.setLineDash([4,5]);cx.beginPath();cx.moveTo(px,py);cx.lineTo(px+Math.cos(r)*L,py-Math.sin(r)*L);cx.stroke();cx.setLineDash([]);
@@ -1003,9 +1002,10 @@ const fim=m=>{voo=null;rod.marcas.push(m);const n=rod.marcas.length,b=melhor();l
  btn.disabled=false;ang.disabled=forca.disabled=false;lista();desenhar();$('jlAnuncio').textContent=msg};
 const arremessar=()=>{if(voo)return;if(rod.marcas.length>=3){novaRodada();$('jlAnuncio').textContent='Nova rodada. '+textoVento(rod.vento)+'.';return}
  lerCores();const a=+ang.value,f=+forca.value,t=trajetoria(a,f,rod.vento),m={a,f,dist:t.dist,pts:t.pts};
- if(calmo.matches){fim(m);return}
+ /* garante que o campo esteja à vista (em telas estreitas o botão fica abaixo dele) */
+ const r=cv.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cv.scrollIntoView({block:'nearest',behavior:'smooth'});
  btn.disabled=ang.disabled=forca.disabled=true;voo={pts:t.pts,i:0};const ini=performance.now();
- const passo=agora=>{voo.i=Math.floor((agora-ini)/1000*120*1.4);desenhar();if(voo.i<t.pts.length)requestAnimationFrame(passo);else fim(m)};
+ const passo=agora=>{voo.i=Math.floor((agora-ini)/1000*120*1.1);desenhar();if(voo.i<t.pts.length)requestAnimationFrame(passo);else fim(m)};
  requestAnimationFrame(passo)};
 const mostrarV=()=>{$('jlAngV').textContent=ang.value+'°';$('jlForcaV').textContent=forca.value+'%';ang.setAttribute('aria-valuetext',ang.value+' graus');if(!voo&&rod)desenhar()};
 ang.addEventListener('input',mostrarV);forca.addEventListener('input',mostrarV);btn.addEventListener('click',arremessar);

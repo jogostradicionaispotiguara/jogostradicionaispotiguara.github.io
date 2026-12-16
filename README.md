@@ -38,7 +38,7 @@ Placar e tabela ficam guardados só no aparelho (localStorage `mg-placar` e `mg-
 
 ## Desafio da lança
 
-Jogo no próprio site (seção `#jogo-lanca`): o estudante ajusta ângulo e força e faz três arremessos por rodada, valendo o mais longe, como nos JIP. O vento muda a cada rodada. É uma simulação simples (gravidade e resistência do ar), sem desenho de pessoas, pensada como ponte para a prática na quadra e para a Matemática/Física. Funciona com teclado, anuncia cada marca para leitores de tela e não anima quando o aparelho pede menos movimento. O recorde fica só no aparelho (localStorage `mg-lanca`). Não aparece no PDF.
+Jogo no próprio site (seção `#jogo-lanca`): o estudante ajusta ângulo e força e faz três arremessos por rodada, valendo o mais longe, como nos JIP. O vento muda a cada rodada. É uma simulação simples (gravidade e resistência do ar), sem desenho de pessoas, pensada como ponte para a prática na quadra e para a Matemática/Física. Funciona com teclado e anuncia cada marca para leitores de tela. O voo da lança é animado mesmo com "reduzir movimento" ligado, porque é o próprio jogo e só acontece quando a pessoa arremessa. O recorde fica só no aparelho (localStorage `mg-lanca`). Não aparece no PDF.
 
 ## Funcionar sem internet
 
