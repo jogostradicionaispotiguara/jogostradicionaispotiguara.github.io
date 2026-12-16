@@ -1,6 +1,6 @@
 /* Service worker do miniguia: guarda o site no aparelho para funcionar sem internet.
    Ao mudar a lista de arquivos abaixo (ou quiser forçar atualização), aumente VERSAO. */
-const VERSAO = 'miniguia-v3';
+const VERSAO = 'miniguia-v4';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -17,7 +17,10 @@ const ARQUIVOS = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  // O PDF é gerado na publicação; se ainda não existir (ex.: no computador de quem edita), segue sem ele.
+  e.waitUntil(caches.open(VERSAO)
+    .then(c => c.addAll(ARQUIVOS).then(() => c.add('miniguia.pdf').catch(() => {})))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

@@ -1,1 +1,4 @@
 .DS_Store
+node_modules/
+# gerado pelo GitHub Actions a cada publicação (npm run pdf para gerar localmente)
+miniguia.pdf

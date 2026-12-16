@@ -85,8 +85,6 @@ nav a:hover{background:#ffffff1a}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font:600 17px Archivo,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent}
 .btn.pri{background:#c23b22;color:#fff}.btn.sec{background:transparent;color:var(--on-dark);border-color:#ffffff88}
-.hero .aviso{font-size:14px;color:#cfc8ba;margin-top:18px}
-.hero #printmsg{font-size:14px;color:#ef7a5f;min-height:1.4em}
 @media(max-width:820px){.hero .grid{grid-template-columns:1fr}.hero .pat{height:220px;margin:0 calc(-1*clamp(16px,4vw,40px));order:-1}}
 </style>
 <main id="conteudo">
@@ -97,10 +95,8 @@ nav a:hover{background:#ffffff1a}
       <p>Miniguia pedagógico que acompanha o documentário <strong>Ancestralidade e Movimento</strong>, com fichas dos jogos, propostas de aula e materiais de apoio para professoras e professores das escolas indígenas.</p>
       <div class="btns">
         <a class="btn pri" href="#jogos">Conhecer os jogos</a>
-        <button class="btn sec" type="button" id="imprimir">Salvar em PDF</button>
+        <a class="btn sec" href="miniguia.pdf" download="Miniguia-jogos-tradicionais-Potiguara.pdf" type="application/pdf">Baixar o guia em PDF</a>
       </div>
-      <p id="printmsg" role="status"></p>
-      <p class="aviso">Protótipo. Os textos são um rascunho feito a partir do projeto e da bibliografia e ainda precisam ser validados pelas lideranças Potiguara e pela equipe.</p>
     </div>
     <div class="pat" aria-hidden="true">
       <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice">
@@ -156,7 +152,7 @@ nav a:hover{background:#ffffff1a}
         <div><b>3</b><span>terras indígenas: Potiguara, Jacaré de São Domingos e Potiguara de Monte Mor</span></div>
         <div><b>2011</b><span>primeira edição dos Jogos Indígenas da Paraíba</span></div>
       </div>
-      <p class="fonte">Fontes: Barcellos (2012) e Silva (2024). Os números podem ser atualizados pela comunidade.</p>
+      <p class="fonte">Fontes: Barcellos (2012) e Silva (2024).</p>
     </div>
   </div>
 </section>
@@ -176,17 +172,18 @@ nav a:hover{background:#ffffff1a}
 .tags span{font-size:14px;background:var(--ochre);padding:4px 10px;border-radius:6px}
 .perg{background:var(--ochre);border-radius:10px;padding:16px 20px;margin-top:20px}
 .perg h4{margin:0 0 6px;font-size:15px}.perg ul{margin:0;padding-left:20px}
-.ficha-acoes{margin-top:20px}
+.ficha-acoes{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+a.btn-ficha{text-decoration:none}
 .btn-ficha{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
 .btn-ficha:hover{background:var(--ink);color:var(--bg)}
-.so-print{display:none}
+.so-print,.no-pdf-video{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:760px){.jogo{grid-template-columns:1fr}.ico{width:120px}.cols{grid-template-columns:1fr}}
 </style>
 <section id="jogos">
   <div class="wrap">
     <h2>Os jogos</h2>
-    <p>Cada ficha mostra como o jogo é praticado nos Jogos Indígenas da Paraíba e traz uma sugestão de adaptação para a escola. As adaptações são propostas iniciais para os professores ajustarem à idade da turma e ao espaço disponível.</p>
+    <p>Cada ficha mostra como o jogo é praticado nos Jogos Indígenas da Paraíba e traz uma sugestão de adaptação para a escola. As adaptações são sugestões para os professores ajustarem à idade da turma e ao espaço disponível.</p>
     <div class="esc" id="escolha"></div>
     <div id="fichas"></div>
   </div>
@@ -306,20 +303,93 @@ legend{font-weight:800;margin-bottom:10px}
 .placar .lider{background:var(--ochre)}
 .nota-local{font-size:14px;color:var(--soft);margin-top:14px}
 @media(max-width:820px){.quadra{grid-template-columns:1fr}}
+.tempo.contando{color:var(--red)}
+.som{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;cursor:pointer}
+.som input{width:20px;height:20px;accent-color:#c23b22}
+/* Modo telão */
+#telao{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(12px,3vw,32px);border:0;background:#1b1a17;color:#f6f3ec;overflow:auto}
+#telao::backdrop{background:#1b1a17}
+#telao[open]{display:flex;flex-direction:column;gap:clamp(12px,2.5vh,28px)}
+.t-topo{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.t-topo .som{margin:0;font-size:18px}
+.t-tempo{font-size:clamp(72px,19vw,240px);font-weight:800;font-stretch:118%;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.t-tempo.contando{color:#ef7a5f}
+.t-ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.t-ctl button,.t-btn{min-height:56px;padding:0 24px;border-radius:10px;border:2px solid #f6f3ec;background:transparent;color:#f6f3ec;font:700 clamp(17px,2vw,22px) Archivo,sans-serif;cursor:pointer}
+.t-ctl button.pri{background:#c23b22;border-color:#c23b22}
+.t-ctl button:disabled{opacity:.35;cursor:default}
+#telao :focus-visible{outline:3px solid #ef7a5f;outline-offset:3px}
+.t-voltas{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;padding:0;margin:0;font-size:clamp(18px,2.6vw,30px);font-variant-numeric:tabular-nums}
+.t-placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:auto}
+.t-eq{border:2px solid #ffffff44;border-radius:14px;padding:14px;text-align:center}
+.t-eq.lider{border-color:#ef7a5f;background:#2b2620}
+.t-eq .n{font-size:clamp(20px,3vw,34px);font-weight:700;overflow-wrap:anywhere}
+.t-eq .p{font-size:clamp(64px,12vw,170px);font-weight:800;font-stretch:118%;line-height:1.05;font-variant-numeric:tabular-nums}
+.t-eq .b{display:flex;justify-content:center;gap:14px;margin-top:6px}
+.t-eq button{width:72px;height:72px;border-radius:12px;border:2px solid #f6f3ec;background:transparent;color:#f6f3ec;font:800 36px Archivo,sans-serif;cursor:pointer}
+.t-eq button[data-p]{background:#f6f3ec;color:#1b1a17}
+/* Tabela de medidas */
+.medidas{margin-top:56px;border-top:2px solid var(--ink);padding-top:28px}
+.m-prova{border:0;padding:0;margin:20px 0 8px}
+.m-prova legend{font-weight:700;margin-bottom:8px;padding:0}
+.medidas .opts span{border-color:var(--line)}
+.medidas .opts input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.medidas .opts input:focus-visible+span{outline:3px solid var(--red)}
+.dica{color:var(--soft);font-size:15px}
+.m-tab-wrap{overflow-x:auto;margin-top:8px}
+.m-tab{border-collapse:collapse;width:100%;min-width:600px;font-variant-numeric:tabular-nums}
+.m-tab th{text-align:left;font-size:14px;font-weight:700;color:var(--soft);padding:8px 6px;border-bottom:2px solid var(--ink)}
+.m-tab td{padding:6px;border-bottom:1px solid var(--line)}
+.m-tab td:first-child{width:34%}
+.m-tab input{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Archivo,sans-serif}
+.m-tab input[aria-invalid=true]{border-color:var(--red);border-style:dashed}
+.m-tab .melhor{font-weight:800;font-size:19px;white-space:nowrap}
+.m-tab .vazio{color:var(--soft);padding:16px 6px}
+.m-tab .del{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--soft);font:16px Archivo,sans-serif;cursor:pointer}
+.m-add{margin-top:14px}
+.m-lista{margin-top:14px}
+.m-lista summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.m-lista label{display:block;font-size:14px;color:var(--soft);margin:6px 0}
+.m-lista textarea{display:block;width:100%;max-width:420px;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Archivo,sans-serif;margin-bottom:10px}
+.m-lista .btn{border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.medidas .ctl .btn{border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.m-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin:28px 0 20px}
+.m-res div{border-left:4px solid var(--red);padding-left:12px}
+.m-res strong{display:block;font-size:30px;font-weight:800;font-stretch:112%;line-height:1.1;font-variant-numeric:tabular-nums}
+.m-res span{color:var(--soft);font-size:14px}
+.m-graf{margin:0 0 22px}
+.m-graf figcaption{font-weight:700;margin-bottom:10px}
+.m-graf svg{display:block;color:var(--ink);font-family:Archivo,sans-serif;overflow:visible}
+.m-barra{fill:var(--red)}
+/* No celular cada estudante vira um cartão: nome em cima, as 3 marcas lado a lado */
+@media(max-width:560px){
+ .m-tab{min-width:0}
+ .m-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .m-tab tr[data-k]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .m-tab tr[data-k] td{border:0;padding:0}
+ .m-tab tr[data-k] td:first-child{grid-column:1/-1;width:auto}
+ .m-tab td.melhor{grid-column:1/3;align-self:center}
+ .m-tab td.melhor::before{content:"Melhor: ";font-weight:400;font-size:15px;color:var(--soft)}
+ .m-tab tr[data-k] td:last-child{justify-self:end}
+}
 </style>
 <section id="quadra">
   <div class="wrap">
     <h2>Na quadra</h2>
-    <p>Cronômetro e placar para usar pelo celular durante as provas: tempo da corrida de tora, rodadas do cabo de guerra, pontos do arco e flecha.</p>
+    <p>Cronômetro e placar para usar pelo celular durante as provas: tempo da corrida de tora, rodadas do cabo de guerra, pontos do arco e flecha. No <strong>modo telão</strong> tudo aparece em tela cheia, com números grandes para a turma ver de longe.</p>
+    <p><button class="btn pri" type="button" id="abrirTelao">Abrir modo telão</button></p>
     <div class="quadra">
       <div class="crono">
         <h3>Cronômetro</h3>
         <div class="tempo" id="tempo" role="timer" aria-live="off">00:00,0</div>
         <div class="ctl">
+          <button class="btn" type="button" id="cLarg">Largada 3, 2, 1</button>
           <button class="btn pri" type="button" id="cIni">Iniciar</button>
           <button class="btn" type="button" id="cVolta" disabled>Marcar chegada</button>
           <button class="btn" type="button" id="cZera">Zerar</button>
         </div>
+        <label class="som"><input type="checkbox" id="cSom"> Som na largada</label>
+        <p class="sr" id="cAnuncio" aria-live="assertive"></p>
         <ol class="voltas" id="voltas" aria-label="Chegadas registradas"></ol>
       </div>
       <div class="placar">
@@ -332,7 +402,63 @@ legend{font-weight:800;margin-bottom:10px}
         <p class="nota-local">O placar fica guardado só neste aparelho e neste navegador.</p>
       </div>
     </div>
+
+    <div class="medidas" id="medidas">
+      <h3>Tabela de medidas da turma</h3>
+      <p class="m-intro">Anote as marcas de cada estudante. O guia escolhe a melhor de cada um, calcula a média da turma e monta o gráfico: uma boa ponte com a Matemática.</p>
+      <fieldset class="m-prova"><legend>Prova</legend><div class="opts">
+        <label><input type="radio" name="prova" value="lanca"><span>Arremesso de lança</span></label>
+        <label><input type="radio" name="prova" value="arco"><span>Arco e flecha</span></label>
+      </div></fieldset>
+      <p class="dica" id="mDica"></p>
+      <div class="m-tab-wrap">
+        <table class="m-tab">
+          <caption class="sr" id="mCap"></caption>
+          <thead><tr id="mHead"></tr></thead>
+          <tbody id="mCorpo"></tbody>
+        </table>
+      </div>
+      <div class="ctl m-add">
+        <button class="btn" type="button" id="mAdd">Adicionar estudante</button>
+      </div>
+      <details class="m-lista">
+        <summary>Colar a lista de nomes da turma</summary>
+        <label for="mLista">Um nome por linha</label>
+        <textarea id="mLista" rows="5"></textarea>
+        <button class="btn" type="button" id="mAddLista">Adicionar nomes</button>
+      </details>
+      <div class="m-res" id="mRes"></div>
+      <figure class="m-graf" id="mGrafBox" hidden>
+        <figcaption id="mGrafT"></figcaption>
+        <svg id="mGraf" role="img" aria-label="Gráfico de barras com a melhor marca de cada estudante. Os mesmos valores estão na tabela acima."></svg>
+      </figure>
+      <div class="ctl">
+        <button class="btn" type="button" id="mImp">Imprimir tabela e gráfico</button>
+        <button class="btn" type="button" id="mCopiar">Copiar para planilha</button>
+        <button class="btn" type="button" id="mLimpar">Limpar esta prova</button>
+      </div>
+      <p id="mMsg" role="status" class="nota-local"></p>
+      <p class="nota-local">Os dados ficam guardados só neste aparelho e neste navegador.</p>
+    </div>
   </div>
+
+  <dialog id="telao" aria-labelledby="telao-t">
+    <div class="t-topo">
+      <h2 id="telao-t" class="sr">Modo telão</h2>
+      <label class="som"><input type="checkbox" id="tSom"> Som</label>
+      <button class="t-btn" type="button" id="tSair">Sair do telão</button>
+    </div>
+    <div class="t-tempo" id="tTempo" role="timer" aria-live="off">00:00,0</div>
+    <p class="sr" id="tAnuncio" aria-live="assertive"></p>
+    <div class="t-ctl">
+      <button type="button" id="tLarg">Largada 3, 2, 1</button>
+      <button type="button" class="pri" id="tIni" autofocus>Iniciar</button>
+      <button type="button" id="tVolta" disabled>Marcar chegada</button>
+      <button type="button" id="tZera">Zerar</button>
+    </div>
+    <ol class="t-voltas" id="tVoltas" aria-label="Chegadas registradas"></ol>
+    <div class="t-placar" id="tPlacar"></div>
+  </dialog>
 </section>
 
 <style>
@@ -349,6 +475,7 @@ dl.ficha dt{font-weight:600}dl.ficha dd{margin:0}
     <h2>O documentário</h2>
     <div class="doc">
       <div>
+        <p class="no-pdf-video">O documentário será publicado no site do miniguia, com legendas em português e versão em Libras.</p>
         <div class="video" role="img" aria-label="Espaço reservado para o vídeo do documentário">
           <div><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#c23b22"/><path d="M29 22v28l22-14z" fill="#fff"/></svg>O vídeo entra aqui quando for publicado, com legendas em português e versão em Libras.</div>
         </div>
@@ -415,9 +542,9 @@ footer p{color:#cfc8ba}
 .logos{background:#fff;border-radius:10px;padding:clamp(12px,2.5vw,24px) clamp(14px,3vw,32px)}
 .logos img{display:block;width:100%;height:auto}
 @media print{
- header.top,.skip,.btns,#printmsg,.esc,.tools,#montar,#quadra{display:none!important}
+ header.top,.skip,.btns,.esc,.tools,#montar,#quadra{display:none!important}
  :root{--bg:#fff;--ink:#000;--ochre:#f3f0ea;--fs:11pt!important}
- .hero,#rito,footer{background:#fff!important;color:#000!important}.hero p,#rito p,footer p,.aviso{color:#000!important}
+ .hero,#rito,footer{background:#fff!important;color:#000!important}.hero p,#rito p,footer p{color:#000!important}
  .hero .pat{display:none}.hero .grid{min-height:0;grid-template-columns:1fr}
  section{padding:18pt 0}.jogo,.etapa{break-inside:avoid}
  #jogos,#aula,#documentario,#glossario{break-before:page}
@@ -425,14 +552,17 @@ footer p{color:#cfc8ba}
  footer strong{color:#000!important}
  footer .projeto{grid-template-columns:110pt minmax(0,1fr)!important;gap:14pt}footer .logo-projeto{width:100%!important}
  .ficha-acoes{display:none!important}
- .so-print{display:block;font-size:9pt;margin:14pt 0 0;padding-top:6pt;border-top:1px solid #999}
+ :root[data-print] .so-print{display:block;font-size:9pt;margin:14pt 0 0;padding-top:6pt;border-top:1px solid #999}
  /* Impressão parcial: uma ficha só (data-print=ficha) ou só o roteiro (data-print=plano). O rodapé com as logomarcas continua. */
  :root[data-print] main>section:not(.p-alvo){display:none!important}
  :root[data-print] main>section.p-alvo{break-before:auto!important;padding:0}
  :root[data-print=ficha] #jogos .wrap>:not(#fichas),:root[data-print=ficha] .jogo:not(.p-alvo){display:none!important}
- :root[data-print=ficha] .jogo{border-top:0;padding-top:0;gap:10pt}
- :root[data-print=ficha] .jogo .ico{width:56pt}
- :root[data-print=ficha] .jogo .cols{grid-template-columns:1fr 1fr;gap:16pt}
+ /* Fichas compactas (ícone pequeno, duas colunas) no PDF completo e na ficha avulsa */
+ .jogo{gap:10pt}.jogo .ico{width:56pt}.jogo .cols{grid-template-columns:1fr 1fr;gap:16pt}
+ .hero h1 span{color:#a8301b!important}
+ #rito .nota{border-color:#a8301b!important}#rito .nota h3{color:#a8301b!important}
+ .video{display:none!important}.no-pdf-video{display:block;font-weight:600}
+ :root[data-print=ficha] .jogo{border-top:0;padding-top:0}
  :root[data-print=ficha]{--fs:10.5pt!important}
  :root[data-print] footer{padding:0;font-size:8.5pt;break-inside:avoid}
  :root[data-print] footer .wrap{gap:10pt}
@@ -441,6 +571,17 @@ footer p{color:#cfc8ba}
  :root[data-print=plano] #montar{display:block!important;background:#fff!important;color:#000!important}
  :root[data-print=plano] #montar .wrap>:not(#plano),:root[data-print=plano] .plano .acoes,:root[data-print=plano] #copmsg{display:none!important}
  :root[data-print=plano] .plano{padding:0;background:#fff}
+ :root[data-print=medidas] #quadra{display:block!important;background:#fff!important}
+ :root[data-print=medidas] #quadra .wrap>:not(#medidas){display:none!important}
+ :root[data-print=medidas] #medidas{border-top:0;margin-top:0;padding-top:0}
+ :root[data-print=medidas] #medidas .ctl,:root[data-print=medidas] .m-prova,:root[data-print=medidas] .dica,:root[data-print=medidas] .m-intro,:root[data-print=medidas] .m-lista,:root[data-print=medidas] #medidas .nota-local{display:none!important}
+ :root[data-print=medidas] .m-tab th:last-child,:root[data-print=medidas] .m-tab td:last-child:not(.vazio){display:none}
+ :root[data-print=medidas] .m-tab caption{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;text-align:left;font-weight:700;margin-bottom:6pt}
+ :root[data-print=medidas] .m-tab{min-width:0}
+ :root[data-print=medidas] .m-tab input{border:0;padding:0;min-height:0}
+ :root[data-print=medidas] .m-tab input::placeholder{color:transparent}
+ :root[data-print=medidas] .m-barra{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ :root[data-print=medidas] .m-graf,:root[data-print=medidas] .m-res{break-inside:avoid}
  .plano .bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
@@ -450,7 +591,6 @@ footer p{color:#cfc8ba}
       <img class="logo-projeto" src="img/logo-projeto.png" width="640" height="418" alt="Ancestralidade e Movimento: a força dos jogos tradicionais indígenas nas escolas Potiguara">
       <div>
       <p><strong style="color:var(--on-dark)">Ancestralidade e Movimento</strong>: projeto contemplado pelo Edital de Chamamento Público nº 013/2025 da Secretaria de Estado da Cultura da Paraíba, com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB, Lei nº 14.399/2022).</p>
-      <p>Conteúdo em revisão pelas lideranças e pela comunidade escolar Potiguara.</p>
       </div>
     </div>
     <div class="logos">
@@ -530,7 +670,7 @@ document.getElementById('fichas').innerHTML=jogos.map(j=>`
   </div>
   <div class="bloco" style="margin-top:20px"><h4>Segurança</h4><p style="margin:0">${esc(j.cuidado)}</p></div>
   <div class="perg"><h4>Para a roda de conversa</h4>${li(j.perg)}</div>
-  <div class="ficha-acoes"><button class="btn-ficha" type="button" data-imprimir="${j.id}">Imprimir esta ficha<span class="sr"> (${esc(j.nome)})</span></button></div>
+  <div class="ficha-acoes"><button class="btn-ficha" type="button" data-imprimir="${j.id}">Imprimir esta ficha<span class="sr"> (${esc(j.nome)})</span></button>${{'arremesso-de-lanca':'lanca','arco-e-flecha':'arco'}[j.id]?`<a class="btn-ficha" href="#medidas" data-prova="${{'arremesso-de-lanca':'lanca','arco-e-flecha':'arco'}[j.id]}">Anotar as marcas da turma</a>`:''}</div>
   <p class="so-print">Ficha do Miniguia dos jogos tradicionais Potiguara${endereco?' · '+esc(endereco):''}</p>
  </div>
 </article>`).join('');
@@ -611,39 +751,140 @@ plano.addEventListener('click',async e=>{const id=e.target.id;
  }});
 montar();
 
-/* Cronômetro */
-const tEl=document.getElementById('tempo'),bIni=document.getElementById('cIni'),bV=document.getElementById('cVolta'),vol=document.getElementById('voltas');
-let t0=0,acum=0,rodando=false,raf=0,voltas=[];
+/* Cronômetro (o mesmo relógio aparece na página e no modo telão) */
+const $=id=>document.getElementById(id);
+const tEl=$('tempo'),vol=$('voltas'),tT=$('tTempo'),tVol=$('tVoltas');
+const bIni=[$('cIni'),$('tIni')],bV=[$('cVolta'),$('tVolta')],bLarg=[$('cLarg'),$('tLarg')],anun=[$('cAnuncio'),$('tAnuncio')];
+let t0=0,acum=0,rodando=false,raf=0,voltas=[],contando=0,jaAte=0;
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+','+Math.floor(ms%1000/100)};
 const agora=()=>acum+(rodando?performance.now()-t0:0);
-const tick=()=>{tEl.textContent=fmt(agora());if(rodando)raf=requestAnimationFrame(tick)};
-bIni.addEventListener('click',()=>{if(rodando){acum=agora();rodando=false;cancelAnimationFrame(raf);bIni.textContent='Continuar';bV.disabled=true;tick()}else{t0=performance.now();rodando=true;bIni.textContent='Pausar';bV.disabled=false;tick()}});
-bV.addEventListener('click',()=>{voltas.push(agora());vol.innerHTML=voltas.map((v,k)=>`<li><span>${k+1}º lugar</span><strong>${fmt(v)}</strong></li>`).join('')});
-document.getElementById('cZera').addEventListener('click',()=>{rodando=false;cancelAnimationFrame(raf);acum=0;voltas=[];vol.innerHTML='';bIni.textContent='Iniciar';bV.disabled=true;tick()});
+const mostrar=txt=>{tEl.textContent=txt;tT.textContent=txt};
+const tick=()=>{if(contando)return;mostrar(performance.now()<jaAte?'Já!':fmt(agora()));if(rodando)raf=requestAnimationFrame(tick)};
+const anunciar=t=>anun.forEach(a=>{a.textContent=t});
+const ui=()=>{
+ bIni.forEach(b=>{b.textContent=rodando?'Pausar':(acum>0?'Continuar':'Iniciar');b.disabled=!!contando});
+ bV.forEach(b=>b.disabled=!rodando);
+ bLarg.forEach(b=>b.disabled=rodando||!!contando||acum>0);
+ const li=voltas.map((v,k)=>`<li><span>${k+1}º lugar</span> <strong>${fmt(v)}</strong></li>`).join('');
+ vol.innerHTML=li;tVol.innerHTML=li;
+ [tEl,tT].forEach(e=>e.classList.toggle('contando',!!contando));
+};
+const iniciarPausar=()=>{if(contando)return;if(rodando){acum=agora();rodando=false;cancelAnimationFrame(raf)}else{t0=performance.now();rodando=true}ui();tick()};
+const marcar=()=>{if(!rodando)return;voltas.push(agora());ui();anunciar(`${voltas.length}º lugar: ${fmt(voltas[voltas.length-1])}`)};
+const zerar=()=>{clearTimeout(contando);contando=0;jaAte=0;rodando=false;cancelAnimationFrame(raf);acum=0;voltas=[];ui();tick()};
 
-/* Placar */
-const eqEl=document.getElementById('equipes');
+/* Som da largada (bipes gerados pelo navegador, sem arquivo de áudio) */
+let somOn=true;try{somOn=localStorage.getItem('mg-som')!=='0'}catch(e){}
+const somCx=[$('cSom'),$('tSom')];
+somCx.forEach(c=>{c.checked=somOn;c.addEventListener('change',()=>{somOn=c.checked;somCx.forEach(x=>x.checked=somOn);try{localStorage.setItem('mg-som',somOn?'1':'0')}catch(e){}})});
+let actx=null;
+const bip=(freq,dur)=>{if(!somOn)return;try{
+ actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+ const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
+ o.frequency.value=freq;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}};
+/* Largada: 3, 2, 1, Já! e o cronômetro começa sozinho */
+const largada=()=>{if(rodando||contando||acum>0)return;let n=3;
+ const passo=()=>{
+  if(n>0){mostrar(String(n));anunciar(String(n));bip(660,.18);n--;contando=setTimeout(passo,1000);ui()}
+  else{contando=0;t0=performance.now();jaAte=t0+700;rodando=true;anunciar('Já!');bip(990,.6);ui();tick()}
+ };passo()};
+bIni.forEach(b=>b.addEventListener('click',iniciarPausar));
+bV.forEach(b=>b.addEventListener('click',marcar));
+[$('cZera'),$('tZera')].forEach(b=>b.addEventListener('click',zerar));
+bLarg.forEach(b=>b.addEventListener('click',largada));
+ui();
+
+/* Placar (página e telão) */
+const eqEl=$('equipes'),tPl=$('tPlacar');
 let eqs=[{n:'Equipe 1',p:0},{n:'Equipe 2',p:0}];
 try{const g=JSON.parse(localStorage.getItem('mg-placar'));if(Array.isArray(g)&&g.length)eqs=g}catch(e){}
 const salvar=()=>{try{localStorage.setItem('mg-placar',JSON.stringify(eqs))}catch(e){}};
-const drawP=()=>{const max=Math.max(...eqs.map(e=>e.p));
- eqEl.innerHTML=eqs.map((e,k)=>`<div class="eq${e.p>0&&e.p===max?' lider':''}"><input aria-label="Nome da equipe ${k+1}" data-i="${k}" value="${esc(e.n)}"><button type="button" data-m="${k}" aria-label="Tirar um ponto de ${esc(e.n)}">−</button><span class="pts" aria-live="polite">${e.p}</span><button type="button" data-p="${k}" aria-label="Somar um ponto para ${esc(e.n)}">+</button><button type="button" class="del" data-d="${k}" aria-label="Remover ${esc(e.n)}">✕</button></div>`).join('')};
-eqEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.p)eqs[+d.p].p++;else if(d.m)eqs[+d.m].p=Math.max(0,eqs[+d.m].p-1);else if(d.d&&eqs.length>1)eqs.splice(+d.d,1);salvar();drawP()});
+const drawP=()=>{const max=Math.max(...eqs.map(e=>e.p)),lid=e=>e.p>0&&e.p===max;
+ eqEl.innerHTML=eqs.map((e,k)=>`<div class="eq${lid(e)?' lider':''}"><input aria-label="Nome da equipe ${k+1}" data-i="${k}" value="${esc(e.n)}"><button type="button" data-m="${k}" aria-label="Tirar um ponto de ${esc(e.n)}">−</button><span class="pts">${e.p}</span><button type="button" data-p="${k}" aria-label="Somar um ponto para ${esc(e.n)}">+</button><button type="button" class="del" data-d="${k}" aria-label="Remover ${esc(e.n)}">✕</button></div>`).join('');
+ tPl.innerHTML=eqs.map((e,k)=>`<div class="t-eq${lid(e)?' lider':''}"><div class="n">${esc(e.n)}</div><div class="p">${e.p}</div><div class="b"><button type="button" data-m="${k}" aria-label="Tirar um ponto de ${esc(e.n)}">−</button><button type="button" data-p="${k}" aria-label="Somar um ponto para ${esc(e.n)}">+</button></div></div>`).join('')};
+const placarClique=cont=>e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let k;
+ if(d.p)eqs[k=+d.p].p++;else if(d.m)eqs[k=+d.m].p=Math.max(0,eqs[k].p-1);else if(d.d&&eqs.length>1)eqs.splice(+d.d,1);else return;
+ salvar();drawP();
+ if(k!=null){anunciar(`${eqs[k].n}: ${eqs[k].p} ${eqs[k].p===1?'ponto':'pontos'}`);cont.querySelector(d.p?`[data-p="${k}"]`:`[data-m="${k}"]`)?.focus()}};
+eqEl.addEventListener('click',placarClique(eqEl));tPl.addEventListener('click',placarClique(tPl));
 eqEl.addEventListener('input',e=>{if(e.target.dataset.i){eqs[+e.target.dataset.i].n=e.target.value;salvar()}});
-document.getElementById('pAdd').addEventListener('click',()=>{eqs.push({n:'Equipe '+(eqs.length+1),p:0});salvar();drawP()});
-document.getElementById('pZera').addEventListener('click',()=>{eqs.forEach(e=>e.p=0);salvar();drawP()});
+$('pAdd').addEventListener('click',()=>{eqs.push({n:'Equipe '+(eqs.length+1),p:0});salvar();drawP()});
+$('pZera').addEventListener('click',()=>{eqs.forEach(e=>e.p=0);salvar();drawP()});
 drawP();
+
+/* Modo telão: tela cheia e tela sempre acesa enquanto estiver aberto */
+const telao=$('telao');let wake=null;
+const pedirTelaAcesa=async()=>{try{wake=await navigator.wakeLock?.request('screen')}catch(e){wake=null}};
+$('abrirTelao').addEventListener('click',()=>{drawP();telao.showModal();
+ document.documentElement.requestFullscreen?.().catch(()=>{});pedirTelaAcesa()});
+$('tSair').addEventListener('click',()=>telao.close());
+telao.addEventListener('close',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wake?.release?.().catch(()=>{});wake=null;$('abrirTelao').focus()});
+document.addEventListener('visibilitychange',()=>{if(telao.open&&document.visibilityState==='visible')pedirTelaAcesa()});
+
+/* Tabela de medidas da turma */
+const provas={
+ lanca:{nome:'Arremesso de lança',tent:'Arremesso',un:'m',unNome:'metros',maior:true,dica:'Distância de cada arremesso, em metros (ex.: 12,5). Vale a maior das 3 marcas.'},
+ arco:{nome:'Arco e flecha',tent:'Flecha',un:'cm',unNome:'centímetros',maior:false,dica:'Distância de cada flecha até o centro do alvo, em centímetros. Vale a menor das 3 marcas: quanto mais perto do centro, melhor.'}};
+let med={prova:'lanca',lanca:[],arco:[]};
+try{const g=JSON.parse(localStorage.getItem('mg-medidas'));if(g&&Array.isArray(g.lanca)&&Array.isArray(g.arco)&&provas[g.prova])med=g}catch(e){}
+const salvarM=()=>{try{localStorage.setItem('mg-medidas',JSON.stringify(med))}catch(e){}};
+const num=v=>{const t=String(v??'').trim();if(!t)return null;const x=Number(t.replace(',','.'));return Number.isFinite(x)&&x>=0?x:NaN};
+const fmtN=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2});
+const melhorDe=(a,P)=>{const v=a.map(num).filter(x=>x!=null&&!Number.isNaN(x));return v.length?(P.maior?Math.max(...v):Math.min(...v)):null};
+const linhasM=()=>med[med.prova],mCorpo=$('mCorpo'),mMsg=t=>{$('mMsg').textContent=t};
+const drawTab=()=>{const P=provas[med.prova],L=linhasM();
+ document.querySelectorAll('input[name=prova]').forEach(r=>r.checked=r.value===med.prova);
+ $('mDica').textContent=P.dica;
+ $('mCap').textContent=`${P.nome}: marcas em ${P.unNome} (${P.maior?'vale a maior':'vale a menor'})`;
+ $('mHead').innerHTML=`<th scope="col" id="mh-n">Estudante</th>${[1,2,3].map(i=>`<th scope="col" id="mh-${i}">${P.tent} ${i} (${P.un})</th>`).join('')}<th scope="col">Melhor</th><th scope="col"><span class="sr">Remover</span></th>`;
+ mCorpo.innerHTML=L.length?L.map((r,k)=>`<tr data-k="${k}"><td><input id="mn-${k}" data-c="n" value="${esc(r.n)}" aria-label="Nome do estudante ${k+1}" placeholder="Nome" autocomplete="off"></td>${[0,1,2].map(i=>`<td><input data-c="${i}" inputmode="decimal" autocomplete="off" placeholder="${P.tent} ${i+1}" value="${esc(r.a[i]??'')}" aria-labelledby="mh-${i+1} mn-${k}"${Number.isNaN(num(r.a[i]))?' aria-invalid="true"':''}></td>`).join('')}<td class="melhor" id="mb-${k}"></td><td><button type="button" class="del" data-del="${k}" aria-label="Remover ${esc(r.n||'estudante '+(k+1))}">✕</button></td></tr>`).join('')
+  :`<tr><td colspan="6" class="vazio">Nenhum estudante ainda. Use “Adicionar estudante” ou cole a lista de nomes da turma.</td></tr>`;
+ atualizarM()};
+let larguraGraf=0;
+const desenharGraf=(d,P)=>{const box=$('mGrafBox'),svg=$('mGraf');box.hidden=false;
+ $('mGrafT').textContent=`Melhor marca de cada estudante, em ${P.unNome}${P.maior?'':' (quanto menor, melhor)'}`;
+ const W=Math.max(300,Math.min(760,box.clientWidth||760));larguraGraf=W;
+ const lab=W<480?96:150,fim=60,lh=32,bh=20,H=d.length*lh+8,max=Math.max(...d.map(x=>x.b))||1,area=W-lab-fim,corte=W<480?11:18;
+ svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<line x1="${lab}" x2="${lab}" y1="0" y2="${H}" stroke="currentColor" stroke-opacity=".3"/>`+d.map((x,i)=>{
+  const y=4+i*lh+(lh-bh)/2,w=Math.max(2,x.b/max*area),r=Math.min(4,w);
+  const nome=x.n.length>corte?x.n.slice(0,corte-1)+'…':x.n;
+  return `<g><title>${esc(x.n)}: ${fmtN(x.b)} ${P.un}</title><text x="${lab-8}" y="${y+bh/2}" text-anchor="end" dominant-baseline="central" font-size="14" fill="currentColor">${esc(nome)}</text><path class="m-barra" d="M${lab} ${y}h${w-r}a${r} ${r} 0 0 1 ${r} ${r}v${bh-2*r}a${r} ${r} 0 0 1 -${r} ${r}h-${w-r}z"/><text x="${lab+w+6}" y="${y+bh/2}" dominant-baseline="central" font-size="14" font-weight="700" fill="currentColor">${fmtN(x.b)}</text></g>`}).join('')};
+const atualizarM=()=>{const P=provas[med.prova],L=linhasM();
+ L.forEach((r,k)=>{const b=melhorDe(r.a,P),c=$('mb-'+k);if(c)c.textContent=b==null?'–':`${fmtN(b)} ${P.un}`});
+ const d=L.map(r=>({n:r.n.trim()||'(sem nome)',b:melhorDe(r.a,P)})).filter(x=>x.b!=null).sort((x,y)=>P.maior?y.b-x.b:x.b-y.b);
+ if(!d.length){$('mRes').innerHTML='';$('mGrafBox').hidden=true;return}
+ const media=d.reduce((s,x)=>s+x.b,0)/d.length;
+ $('mRes').innerHTML=`<div><strong>${d.length}</strong><span>${d.length===1?'estudante com marca':'estudantes com marca'}</span></div><div><strong>${fmtN(d[0].b)} ${P.un}</strong><span>melhor marca: ${esc(d[0].n)}</span></div><div><strong>${fmtN(media)} ${P.un}</strong><span>média da turma</span></div><div><strong>${fmtN(Math.abs(d[0].b-d[d.length-1].b))} ${P.un}</strong><span>diferença entre a melhor e a última marca</span></div>`;
+ desenharGraf(d,P)};
+mCorpo.addEventListener('input',e=>{const t=e.target,tr=t.closest('tr[data-k]');if(!tr)return;const r=linhasM()[+tr.dataset.k],c=t.dataset.c;
+ if(c==='n')r.n=t.value;else{r.a[+c]=t.value;if(Number.isNaN(num(t.value)))t.setAttribute('aria-invalid','true');else t.removeAttribute('aria-invalid')}
+ salvarM();atualizarM()});
+mCorpo.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;linhasM().splice(+b.dataset.del,1);salvarM();drawTab();$('mAdd').focus()});
+$('mAdd').addEventListener('click',()=>{linhasM().push({n:'',a:['','','']});salvarM();drawTab();$('mn-'+(linhasM().length-1)).focus()});
+$('mAddLista').addEventListener('click',()=>{const nomes=$('mLista').value.split(/\n|;/).map(x=>x.trim()).filter(Boolean);if(!nomes.length)return;
+ nomes.forEach(n=>linhasM().push({n,a:['','','']}));$('mLista').value='';salvarM();drawTab();mMsg(nomes.length===1?'1 nome adicionado.':`${nomes.length} nomes adicionados.`)});
+document.querySelectorAll('input[name=prova]').forEach(r=>r.addEventListener('change',()=>{med.prova=r.value;salvarM();drawTab()}));
+const setProva=p=>{if(!provas[p])return;med.prova=p;salvarM();drawTab()};
+$('fichas').addEventListener('click',e=>{const a=e.target.closest('[data-prova]');if(a)setProva(a.dataset.prova)});
+$('mImp').addEventListener('click',()=>imprimirParte('medidas',$('quadra'),$('medidas')));
+$('mCopiar').addEventListener('click',()=>{const P=provas[med.prova];
+ const linhas=[['Estudante',...[1,2,3].map(i=>`${P.tent} ${i} (${P.un})`),`Melhor (${P.un})`],...linhasM().map(r=>{const b=melhorDe(r.a,P);return[r.n,...r.a.map(v=>String(v??'').trim()),b==null?'':fmtN(b)]})];
+ copiarParaPlanilha(linhas.map(l=>l.join('\t')).join('\n'))});
+const copiarParaPlanilha=async txt=>{try{await navigator.clipboard.writeText(txt);mMsg('Tabela copiada. Cole numa planilha (Google Planilhas, Excel ou LibreOffice).')}catch(e){mMsg('Não foi possível copiar automaticamente neste navegador.')}};
+let limparArmado=0;
+$('mLimpar').addEventListener('click',e=>{const b=e.currentTarget;
+ if(!limparArmado){b.textContent='Confirmar: apagar tudo desta prova';limparArmado=setTimeout(()=>{limparArmado=0;b.textContent='Limpar esta prova'},5000);return}
+ clearTimeout(limparArmado);limparArmado=0;b.textContent='Limpar esta prova';med[med.prova]=[];salvarM();drawTab();mMsg('Tabela apagada.')});
+new ResizeObserver(()=>{const w=$('mGrafBox').clientWidth;if(w&&Math.abs(w-larguraGraf)>4&&!$('mGrafBox').hidden)atualizarM()}).observe($('medidas'));
+drawTab();
 
 let fs=17;try{fs=+localStorage.getItem('mg-fs')||17}catch(e){}
 const setFs=v=>{fs=Math.min(24,Math.max(15,v));document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.setItem('mg-fs',fs)}catch(e){}};
 setFs(fs);
 document.getElementById('fmais').addEventListener('click',()=>setFs(fs+1));
 document.getElementById('fmenos').addEventListener('click',()=>setFs(fs-1));
-document.getElementById('imprimir').addEventListener('click',()=>{
- document.getElementById('printmsg').textContent='Na janela que abrir, escolha "Salvar como PDF". Se nada abrir, use Ctrl+P (⌘+P no Mac).';
- try{window.print()}catch(e){}
-});
 /* Guarda o site no aparelho para abrir sem internet (só funciona em http/https, não em file://) */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
