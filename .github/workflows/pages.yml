@@ -41,7 +41,7 @@ jobs:
       - name: Montar a pasta do site
         run: |
           mkdir _site
-          cp -R index.html sw.js manifest.webmanifest miniguia.pdf .nojekyll fonts img _site/
+          cp -R index.html sw.js manifest.webmanifest miniguia.pdf robots.txt sitemap.xml .nojekyll fonts img _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:
